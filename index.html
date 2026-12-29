@@ -9,67 +9,126 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#090B0E;--panel:#141820;--panel2:#1b212c;--gold:#D4AF37;--gold2:#f0d47a;--neon:#00E5FF;--ink:#f5f1e6;--muted:#a9b2c0;--line:rgba(212,175,55,.32);--danger:#ff8a7a;--ok:#5eeaa0}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Cairo,Tajawal,system-ui,sans-serif;background:radial-gradient(900px 480px at 85% -10%,rgba(212,175,55,.15),transparent 60%),radial-gradient(800px 600px at 0 25%,rgba(0,229,255,.10),transparent 60%),var(--bg);color:var(--ink);min-height:100vh}
-button,input,select,textarea{font-family:inherit}button{min-height:44px;cursor:pointer}
-.wrap{max-width:1240px;margin:0 auto;padding:16px 12px 60px}
-header{text-align:center;padding:14px 4px 4px}header h1{margin:0;font-size:clamp(30px,7vw,52px);font-weight:900}header h1 .g{color:var(--gold2)}header h1 .n{color:var(--neon)}
-header p{color:var(--muted);margin:6px auto;max-width:700px;line-height:1.9}
-.badge{display:inline-block;border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:3px 16px;font-weight:800;background:rgba(212,175,55,.08)}
-.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:15px;box-shadow:0 16px 38px rgba(0,0,0,.4)}
-.panel h2{margin:0 0 11px;font-size:19px;font-weight:900;color:var(--gold2)}
-.grid{display:grid;gap:10px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-@media(max-width:640px){.g3,.g4{grid-template-columns:1fr 1fr}}
-.btn{background:#232b38;color:var(--ink);border:1px solid #39445a;border-radius:12px;padding:9px 12px;font-weight:800;font-size:14px}
-.btn:hover{border-color:var(--gold)}.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241b02;border:none}
-.btn.neon{background:linear-gradient(180deg,#7df3ff,var(--neon));color:#02242b;border:none}
-.btn.on{outline:2px solid var(--neon);color:var(--neon)}.btn.danger{color:var(--danger)}
-.btn.big{font-size:19px;padding:15px;width:100%}
-label.f{display:block;font-size:13px;color:var(--muted);font-weight:700;margin:7px 0 3px}
-input[type=text],input[type=number],select,textarea{width:100%;background:#0d1117;color:var(--ink);border:1px solid #39445a;border-radius:10px;padding:10px;font-size:15px}
-input[type=range]{width:100%;accent-color:var(--gold)}
-input[type=file]{width:100%;color:var(--muted);font-size:13px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row>.fix{flex:none}
-.small{font-size:12.5px;color:var(--muted);line-height:1.8}.ok{color:var(--ok)}.warn{color:var(--gold2)}
-.stage{background:#05070a;border:1px solid var(--line);border-radius:16px;padding:8px;display:flex;align-items:center;justify-content:center;min-height:260px;overflow:auto}
-canvas#cv{max-width:100%;max-height:68vh;border-radius:10px;display:block;box-shadow:0 12px 34px rgba(0,0,0,.55);touch-action:manipulation}
-.transport{display:flex;gap:8px;align-items:center;margin-top:10px}
-.play{flex:none;width:58px;height:58px;border-radius:50%;font-size:24px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241b02;border:none;font-weight:900}
-.time{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
-.tabs button{flex:none;background:#0d1117;color:var(--muted);border:1px solid #39445a;border-radius:999px;padding:8px 16px;font-weight:900}
-.tabs button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241b02;border:none}
-.tabpage{display:none}.tabpage.on{display:block}
-.tl{direction:ltr;background:#0d1117;border:1px solid #39445a;border-radius:14px;padding:8px;overflow-x:auto}
+:root{--bg:#0a0c0f;--surface:#14171c;--surface2:#1b1f26;--chip:#1e232c;--line:#262c36;--ink:#f4f5f7;--muted:#9aa3b2;--gold:#e8b93e;--gold2:#f6d67c;--cyan:#22d3ee;--danger:#ff8a7a;--ok:#5eeaa0;--nav-h:68px;--bar-h:56px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Cairo,Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-top:var(--bar-h);padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 14px);overflow-x:hidden}
+button,input,select,textarea{font-family:inherit}button{min-height:44px;cursor:pointer;color:inherit}
+img,canvas,video{max-width:100%}
+/* ===== top app bar ===== */
+.appbar{position:fixed;inset:0 0 auto 0;height:var(--bar-h);z-index:60;display:flex;align-items:center;gap:10px;padding:0 12px;background:rgba(10,12,15,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.brand .mark{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#241b02}
+.brand b{font-size:17px;font-weight:900;white-space:nowrap}
+.brand b span{color:var(--gold2)}
+.brand small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;line-height:1.2;white-space:nowrap}
+.bar-btn{flex:none;min-height:38px;border-radius:11px;padding:6px 14px;font-weight:900;font-size:13.5px;border:1px solid var(--line);background:var(--surface2)}
+.bar-btn.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241b02;border:none}
+/* ===== layout ===== */
+.app{max-width:980px;margin:0 auto;padding:10px 10px 0;display:flex;flex-direction:column}
+.layout{display:contents}
+.sticky{order:1;position:sticky;top:var(--bar-h);z-index:40;background:var(--bg);padding:6px 0 8px}
+#home{order:2}
+#toolsPanel{order:2}
+footer{order:3;text-align:center;color:var(--muted);margin-top:18px;line-height:2;font-size:13px}
+body[data-page="home"] .sticky{display:none}
+body[data-page="home"] #toolsPanel{display:none}
+body:not([data-page="home"]) #home{display:none}
+/* ===== panels / drawer ===== */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 14px;margin-top:10px}
+#toolsPanel{border-radius:22px 22px 18px 18px;padding-top:10px}
+#toolsPanel::before{content:"";display:block;width:44px;height:4px;border-radius:99px;background:#333b48;margin:0 auto 12px}
+.panel h2{margin:14px 0 10px;font-size:16px;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:8px}
+.panel h2::before{content:"";width:4px;height:18px;border-radius:99px;background:var(--gold);flex:none}
+.panel h2:first-child,.tabpage>h2:first-child{margin-top:2px}
+.intro p{color:var(--muted);margin:4px 0 10px;line-height:1.9;font-size:14px}
+.badge{display:inline-block;border:1px solid rgba(232,185,62,.45);color:var(--gold2);border-radius:999px;padding:3px 14px;font-weight:800;font-size:12.5px;background:rgba(232,185,62,.08)}
+/* ===== controls ===== */
+.grid{display:grid;gap:9px}.grid>*{min-width:0}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:640px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3 .btn{font-size:12.5px;padding:8px 4px}}
+.btn{background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:9px 10px;font-weight:800;font-size:13.5px;line-height:1.5;overflow-wrap:anywhere;transition:border-color .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn:hover{border-color:rgba(232,185,62,.6)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241b02;border:none}
+.btn.neon{background:linear-gradient(180deg,#67e8f9,var(--cyan));color:#02242b;border:none}
+.btn.on{outline:2px solid var(--cyan);color:var(--cyan)}
+.btn.danger{color:var(--danger)}
+.btn.big{font-size:17px;padding:14px;width:100%;border-radius:16px}
+label.f{display:block;font-size:12.5px;color:var(--muted);font-weight:700;margin:9px 0 4px}
+input[type=text],input[type=number],select,textarea{width:100%;background:#0d1015;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:15px;min-height:44px}
+textarea{line-height:1.8}
+input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
+input[type=file]{width:100%;color:var(--muted);font-size:12.5px;background:#0d1015;border:1px dashed #333b48;border-radius:12px;padding:10px 8px;min-height:46px}
+input[type=color]{width:100%;height:44px;background:#0d1015;border:1px solid var(--line);border-radius:12px;padding:4px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:0}.row>.fix{flex:none}
+.small{font-size:12.5px;color:var(--muted);line-height:1.85}.ok{color:var(--ok)}.warn{color:var(--gold2)}
+a{color:var(--cyan)}
+progress{width:100%;height:16px;accent-color:var(--gold)}
+/* ===== preview + timeline ===== */
+#previewPanel{margin-top:0;padding:10px;border-radius:20px}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}
+.preview-head b{font-size:14px;font-weight:900}
+.preview-head span{font-size:11.5px;color:var(--muted);font-weight:700}
+.stage{background:#05070a;border:1px solid var(--line);border-radius:16px;padding:6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+canvas#cv{width:auto;height:auto;max-width:100%;max-height:30vh;border-radius:10px;display:block;touch-action:manipulation}
+.transport{display:flex;gap:10px;align-items:center;margin-top:8px}
+.play{flex:none;width:46px;height:46px;min-height:46px;border-radius:50%;font-size:19px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241b02;border:none;font-weight:900}
+.time{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap;font-size:13px}
+.preview-tools{display:flex;gap:8px;align-items:flex-end;margin-top:6px}
+.preview-tools .btn{flex:none;min-height:40px;font-size:12.5px;padding:6px 12px}
+.preview-tools .zoom{flex:1;min-width:0}
+.preview-tools label.f{margin-top:0}
+#previewPanel label.f{margin:6px 0 0}
+#previewPanel input[type=range]{min-height:26px}
+#previewPanel .small{margin:6px 0 0}
+.tl{direction:ltr;background:#0d1015;border:1px solid var(--line);border-radius:14px;padding:7px;overflow-x:auto;margin-top:6px}
 .tl-inner{position:relative;min-width:100%}
-.track{display:flex;align-items:center;gap:6px;margin:5px 0}
-.track .th{flex:none;width:118px;font-size:11px;color:var(--muted);direction:rtl;text-align:right}
-.track .th button{min-height:30px;padding:2px 7px;font-size:11px;border-radius:8px}
-.lane{position:relative;flex:1;height:34px;background:#161c26;border-radius:8px;overflow:hidden}
-.blk{position:absolute;top:3px;height:28px;border-radius:7px;font-size:11px;font-weight:800;color:#10131a;padding:5px 7px;overflow:hidden;white-space:nowrap;cursor:grab;touch-action:none}
-.blk.main{background:linear-gradient(90deg,var(--gold2),var(--gold))}.blk.ov{background:linear-gradient(90deg,#7df3ff,var(--neon))}
+.track{display:flex;align-items:center;gap:6px;margin:4px 0}
+.track .th{flex:none;width:84px;font-size:10.5px;color:var(--muted);direction:rtl;text-align:right;line-height:1.5}
+.track .th button{min-height:26px;padding:1px 6px;font-size:11px;border-radius:7px}
+.lane{position:relative;flex:1;min-width:0;height:30px;background:#161b23;border-radius:8px;overflow:hidden}
+.blk{position:absolute;top:3px;height:24px;border-radius:7px;font-size:11px;font-weight:800;color:#10131a;padding:4px 7px;overflow:hidden;white-space:nowrap;cursor:grab;touch-action:none}
+.blk.main{background:linear-gradient(90deg,var(--gold2),var(--gold))}.blk.ov{background:linear-gradient(90deg,#67e8f9,var(--cyan))}
 .blk.tx{background:#c9a7ff}.blk.au{background:#5eeaa0}.blk.sel{outline:2px solid #fff}
 .playhead{position:absolute;top:0;bottom:0;width:2px;background:#ff5470;z-index:5;pointer-events:none}
-.proj{display:flex;gap:10px;align-items:center;background:#0d1117;border:1px solid #39445a;border-radius:13px;padding:9px;margin:7px 0}
-.proj img{width:64px;height:44px;object-fit:cover;border-radius:8px;background:#222}
-.proj .meta{flex:1;min-width:0}.proj b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-progress{width:100%;height:18px;accent-color:var(--gold)}
-.toast{position:fixed;bottom:16px;right:16px;left:16px;max-width:520px;margin:auto;background:#1d2531;border:1px solid var(--gold);color:var(--ink);border-radius:14px;padding:12px 16px;font-weight:800;text-align:center;z-index:99;display:none;box-shadow:0 16px 40px rgba(0,0,0,.5)}
-footer{text-align:center;color:var(--muted);margin-top:26px;line-height:2}
-a{color:var(--neon)}
-@media(min-width:960px){.layout{display:grid;grid-template-columns:minmax(380px,540px) 1fr;gap:15px;align-items:start}.sticky{position:sticky;top:12px}}
+/* ===== tab pages (drawer content) ===== */
+.tabpage{display:none}
+.tabpage.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* ===== projects ===== */
+.proj{display:flex;gap:10px;align-items:center;background:#0d1015;border:1px solid var(--line);border-radius:14px;padding:9px;margin:7px 0;flex-wrap:wrap}
+.proj img{width:58px;height:42px;object-fit:cover;border-radius:8px;background:#222}
+.proj .meta{flex:1;min-width:110px}.proj b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proj .btn{min-height:38px;font-size:12.5px;padding:5px 10px}
+/* ===== bottom nav ===== */
+.bottom-nav{position:fixed;inset:auto 0 0 0;z-index:60;height:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;background:rgba(12,14,18,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.bottom-nav::-webkit-scrollbar{display:none}
+.bottom-nav button{flex:1 0 64px;min-height:var(--nav-h);background:none;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:800;padding:6px 2px;position:relative}
+.bottom-nav button svg{width:23px;height:23px}
+.bottom-nav button.on{color:var(--gold2)}
+.bottom-nav button.on::before{content:"";position:absolute;top:0;width:34px;height:3px;border-radius:0 0 99px 99px;background:var(--gold)}
+.toast{position:fixed;bottom:calc(var(--nav-h) + 16px);right:14px;left:14px;max-width:520px;margin:auto;background:#1d2531;border:1px solid var(--gold);color:var(--ink);border-radius:14px;padding:12px 16px;font-weight:800;text-align:center;z-index:99;display:none;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+@media(min-width:900px){
+ .app{padding-top:16px}
+ canvas#cv{max-height:52vh}
+ .bottom-nav{justify-content:center}
+ .bottom-nav button{flex:0 0 104px}
+}
 </style>
 </head>
-<body>
-<div class="wrap">
-<header>
-<h1>منتِج <span class="g">لي</span> <span class="n">Montajly</span></h1>
-<p>استوديو مونتاج عربي متكامل للمدرسين وصناع المحتوى: قص وطبقات وكابشن وأدوات شرح ومؤثرات وتصدير، كله في متصفح موبايلك.</p>
-<span class="badge">مجاني • بدون علامة مائية • تطوير: محمد شعبان محارب</span>
+<body data-page="home">
+<header class="appbar">
+<div class="brand"><span class="mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8 20 19M8.5 16.2 20 5"/></svg></span>
+<div><b>منتِج <span>لي</span>Montajly</b><small>استوديو مونتاج المدرسين</small></div></div>
+<button class="bar-btn" id="topSaveBtn" type="button">حفظ</button>
+<button class="bar-btn primary" id="topExportBtn" type="button">تصدير</button>
 </header>
+<main class="app" id="appMain">
 <section class="panel" id="home">
-<h2>🏠 الرئيسية وإدارة المشاريع</h2>
+<div class="intro"><h2>الرئيسية وإدارة المشاريع</h2><p>استوديو مونتاج عربي متكامل للمدرسين وصناع المحتوى: قص وطبقات وكابشن وأدوات شرح ومؤثرات وتصدير، كله في متصفح موبايلك.</p><span class="badge">مجاني • بدون علامة مائية • تطوير: محمد شعبان محارب</span></div>
 <button class="btn gold big" id="newProjBtn">مشروع جديد + New Project</button>
 <div class="grid g4" style="margin-top:10px" id="ratioBtns">
 <button class="btn" data-ratio="16:9">يوتيوب 16:9</button>
@@ -84,20 +143,20 @@ a{color:var(--neon)}
 </div>
 <label class="f">اسم المشروع</label><input type="text" id="projName" value="مشروعي الجديد">
 <div class="row" style="margin-top:8px">
-<button class="btn" id="saveProj">💾 حفظ المشروع</button>
-<button class="btn" id="undoBtn">↩ تراجع</button>
-<button class="btn" id="redoBtn">↪ إعادة</button>
+<button class="btn" id="saveProj">حفظ المشروع</button>
+<button class="btn" id="undoBtn">تراجع</button>
+<button class="btn" id="redoBtn">إعادة</button>
 </div>
 <p class="small" id="autosaveNote">حفظ تلقائي لحظي لإعدادات المشروع على جهازك.</p>
-<h2 style="margin-top:16px">📁 المشاريع المحفوظة</h2>
+<h2 style="margin-top:16px">المشاريع المحفوظة</h2>
 <div id="projList"><p class="small">لسه مفيش مشاريع محفوظة.</p></div>
-<h2 style="margin-top:16px">🎓 قوالب المدرسين وصناع المحتوى</h2>
+<h2 style="margin-top:16px">قوالب المدرسين وصناع المحتوى</h2>
 <div class="grid g3">
-<button class="btn" data-template="intro">🔥 مقدمة حماسية</button>
-<button class="btn" data-template="lesson">📚 قالب شرح دروس</button>
-<button class="btn" data-template="summary">⚡ ملخص سريع</button>
+<button class="btn" data-template="intro">مقدمة حماسية</button>
+<button class="btn" data-template="lesson">قالب شرح دروس</button>
+<button class="btn" data-template="summary">ملخص سريع</button>
 </div>
-<h2 style="margin-top:16px">📥 استيراد من كل المصادر</h2>
+<h2 style="margin-top:16px">استيراد من كل المصادر</h2>
 <div class="grid g2">
 <div><label class="f">فيديو الحصة الرئيسي</label><input type="file" id="impMain" accept="video/*,image/*"></div>
 <div><label class="f">فيديو/صورة إضافية (طبقة)</label><input type="file" id="impOverlay" accept="video/*,image/*"></div>
@@ -110,65 +169,57 @@ a{color:var(--neon)}
 </section>
 <div class="layout">
 <div class="sticky">
-<section class="panel">
-<h2>🎬 المعاينة والخط الزمني</h2>
+<section class="panel" id="previewPanel">
+<div class="preview-head"><b>المعاينة والخط الزمني</b><span>اضغط أي كتلة لتحديدها</span></div>
 <div class="stage" id="stage"><canvas id="cv" width="720" height="1280"></canvas></div>
 <div class="transport">
 <button class="play" id="playBtn" aria-label="تشغيل">▶</button>
 <input type="range" id="seek" min="0" max="1000" value="0" style="flex:1">
 <span class="time" id="timeLbl">0:00 / 0:00</span>
 </div>
-<div class="row" style="margin-top:8px">
-<button class="btn" id="guidesBtn">📐 خطوط إرشاد</button>
-<button class="btn" id="fsBtn">⛶ ملء الشاشة</button>
-<div><label class="f">تكبير المعاينة</label><input type="range" id="previewZoom" min="50" max="160" value="100"></div>
+<div class="preview-tools">
+<button class="btn" id="guidesBtn">خطوط إرشاد</button>
+<button class="btn" id="fsBtn">ملء الشاشة</button>
+<div class="zoom"><label class="f">تكبير المعاينة</label><input type="range" id="previewZoom" min="50" max="160" value="100"></div>
 </div>
 <label class="f">تكبير الخط الزمني</label><input type="range" id="tlZoom" min="100" max="400" value="100">
 <div class="tl"><div class="tl-inner" id="tlInner"></div></div>
 <p class="small">اسحب أي كتلة في الخط الزمني لتحريك بدايتها، واضغط عليها لتحديدها وتعديلها من تبويب الطبقات.</p>
 </section>
 </div>
-<div>
-<section class="panel">
-<div class="tabs" id="tabs">
-<button data-tab="edit" class="on">✂ القص والتحكم</button>
-<button data-tab="layers">🧱 الطبقات والتحريك</button>
-<button data-tab="ai">🤖 الذكاء الاصطناعي</button>
-<button data-tab="edu">🎓 أدوات المدرسين</button>
-<button data-tab="vfx">✨ مؤثرات وألوان</button>
-<button data-tab="audio">🎧 الصوتيات</button>
-<button data-tab="export">🚀 التصدير</button>
-</div>
+<section class="panel" id="toolsPanel">
 <div class="tabpage on" id="tab-edit">
+<h2>القص والتحكم</h2>
 <div class="grid g2">
 <div><label class="f">قص من ثانية</label><input type="number" id="trimIn" value="0" step="0.1" min="0"></div>
 <div><label class="f">قص إلى ثانية (0 = النهاية)</label><input type="number" id="trimOut" value="0" step="0.1" min="0"></div>
 </div>
 <div class="row" style="margin-top:8px"><button class="btn gold" id="applyTrim">تطبيق القص Trim</button>
-<button class="btn" id="splitBtn">✂ قص Split عند المؤشر</button></div>
+<button class="btn" id="splitBtn">قص Split عند المؤشر</button></div>
 <div class="grid g3" style="margin-top:10px">
-<button class="btn" id="rotateBtn">🔄 تدوير 90°</button>
-<button class="btn" id="mirrorBtn">🪞 قلب Mirror</button>
-<button class="btn" id="freezeBtn">🧊 تجميد إطار</button>
-<button class="btn" id="reverseBtn">⏪ عكس الفيديو</button>
-<button class="btn" id="dupMainBtn">📋 تكرار المقطع</button>
-<button class="btn danger" id="delSegBtn">🗑 حذف آخر مقطع</button>
+<button class="btn" id="rotateBtn">تدوير 90°</button>
+<button class="btn" id="mirrorBtn">قلب Mirror</button>
+<button class="btn" id="freezeBtn">تجميد إطار</button>
+<button class="btn" id="reverseBtn">عكس الفيديو</button>
+<button class="btn" id="dupMainBtn">تكرار المقطع</button>
+<button class="btn danger" id="delSegBtn">حذف آخر مقطع</button>
 </div>
-<label class="f">السرعة: <span id="speedLbl">1x</span> (0.1x إلى 10x)</label>
+<label class="f">السرعة: <span id="speedLbl">1x</span>(0.1x إلى 10x)</label>
 <input type="range" id="speed" min="0.1" max="10" step="0.05" value="1">
 <label class="f">منحنى السرعة Speed Ramping</label>
 <select id="speedCurve"><option value="none">بدون منحنى</option><option value="easeIn">تسارع ناعم Ease In</option><option value="easeOut">تباطؤ ناعم Ease Out</option><option value="pulse">نبضة: بطيء ثم سريع ثم بطيء</option></select>
-<button class="btn" id="slowmoBtn" style="margin-top:8px;width:100%">🎞 تبطيء سلس Smooth Slow-Mo (مزج إطارات)</button>
+<button class="btn" id="slowmoBtn" style="margin-top:8px;width:100%">تبطيء سلس Smooth Slow-Mo (مزج إطارات)</button>
 <p class="small">العكس والتبطيء السلس بيشتغلوا في المعاينة والتصدير. سرعة فوق 4x قد تفقد الصوت في بعض المتصفحات.</p>
 </div>
 <div class="tabpage" id="tab-layers">
+<h2>النص والطبقات والتحريك</h2>
 <div class="grid g2">
 <div><label class="f">نص / عنوان جديد</label><input type="text" id="ovText" placeholder="اكتب العنوان هنا"></div>
-<div><label class="f">ملصق Emoji</label><input type="text" id="ovEmoji" placeholder="⭐ 🔥 ✅"></div>
+<div><label class="f">ملصق Emoji</label><input type="text" id="ovEmoji" placeholder=" "></div>
 </div>
 <div class="row" style="margin-top:8px">
-<button class="btn gold" id="addTextBtn">➕ إضافة نص</button>
-<button class="btn" id="addEmojiBtn">➕ إضافة ملصق</button>
+<button class="btn gold" id="addTextBtn">إضافة نص</button>
+<button class="btn" id="addEmojiBtn">إضافة ملصق</button>
 </div>
 <p class="small" id="selLbl">مفيش عنصر محدد. اضغط كتلة في الخط الزمني.</p>
 <div class="grid g2">
@@ -186,17 +237,17 @@ a{color:var(--neon)}
 <div class="grid g3" style="margin-top:10px">
 <button class="btn neon" id="kfBtn">◆ إضافة Keyframe عند المؤشر</button>
 <button class="btn" id="kfClearBtn">مسح Keyframes</button>
-<button class="btn" id="dupOvBtn">📋 تكرار العنصر</button>
-<button class="btn" id="trackBtn">🎯 تتبع حركة: اضغط على العنصر في المعاينة</button>
-<button class="btn danger" id="delOvBtn">🗑 حذف العنصر</button>
+<button class="btn" id="dupOvBtn">تكرار العنصر</button>
+<button class="btn" id="trackBtn">تتبع حركة: اضغط على العنصر في المعاينة</button>
+<button class="btn danger" id="delOvBtn">حذف العنصر</button>
 </div>
 <p class="small">الـKeyframes بتحرك الموقع والحجم والدوران والشفافية بين النقاط بحركة ناعمة Ease. تتبع الحركة بيلزق العنصر المحدد في النقطة اللي تضغطها ويمشي وراها إطار بإطار.</p>
 </div>
 <div class="tabpage" id="tab-ai">
-<h2>🗣 التفريغ التلقائي Auto Captions</h2>
+<h2>التفريغ التلقائي Auto Captions</h2>
 <div class="row">
 <select id="capLang"><option value="ar-EG">اللهجة المصرية</option><option value="ar-SA">العربية الفصحى</option><option value="en-US">English</option></select>
-<button class="btn gold fix" id="capRecBtn">🎙 بدء التفريغ الصوتي</button>
+<button class="btn gold fix" id="capRecBtn">بدء التفريغ الصوتي</button>
 </div>
 <p class="small" id="capNote">التفريغ الصوتي بيشتغل بتقنية المتصفح (الأفضل Chrome) وانت مشغّل الفيديو بصوت عالٍ أو بتتكلم. أو الصق النص تحت ووزّعه تلقائيًا، أو استورد SRT من الرئيسية.</p>
 <textarea id="capText" rows="3" placeholder="الصق نص الشرح هنا وسيتم تقسيمه كابشن كلمة كلمة على مدة الفيديو"></textarea>
@@ -208,22 +259,22 @@ a{color:var(--neon)}
 <div><label class="f">حجم الكابشن</label><input type="range" id="capSize" min="20" max="90" value="44"></div>
 <div><label class="f">لون الكلمة الحالية</label><input type="color" id="capColor" value="#D4AF37" style="width:100%;height:44px;background:#0d1117;border:1px solid #39445a;border-radius:10px"></div>
 </div>
-<h2 style="margin-top:16px">✂ حذف الصمت التلقائي</h2>
+<h2 style="margin-top:16px">حذف الصمت التلقائي</h2>
 <div class="row"><button class="btn gold" id="silenceBtn">تحليل الصوت وحذف لحظات السكوت</button>
 <button class="btn" id="silenceOffBtn">إلغاء الحذف</button></div>
 <p class="small" id="silenceNote">بيحلل الموجة الصوتية فعلًا ويتخطى السكوت في المعاينة والتصدير.</p>
-<h2 style="margin-top:16px">🧍 عزل الخلفية وتحسين الصوت والجودة</h2>
+<h2 style="margin-top:16px">عزل الخلفية وتحسين الصوت والجودة</h2>
 <div class="grid g2">
 <button class="btn" id="bgRemoveBtn">عزل الخلفية + خلفية ضبابية</button>
-<button class="btn" id="audioEnhBtn">🎙 تحسين الصوت: إزالة ضوضاء وصدى</button>
-<button class="btn" id="upscaleBtn">✨ تحسين جودة الفيديو والإضاءة</button>
-<button class="btn" id="autoCutBtn">🎬 مونتاج تلقائي من الملفات المختارة</button>
+<button class="btn" id="audioEnhBtn">تحسين الصوت: إزالة ضوضاء وصدى</button>
+<button class="btn" id="upscaleBtn">تحسين جودة الفيديو والإضاءة</button>
+<button class="btn" id="autoCutBtn">مونتاج تلقائي من الملفات المختارة</button>
 </div>
 <label class="f">حساسية عزل الخلفية</label><input type="range" id="bgTol" min="10" max="140" value="55">
 <label class="f">خلفية الاستوديو خلف المدرس</label>
 <select id="bgMode"><option value="blur">ضبابية Blur</option><option value="studio">استوديو فخم ذهبي/أسود</option><option value="board">سبورة شرح</option><option value="color">لون ثابت</option></select>
 <p class="small">عزل الخلفية في المتصفح بيفصل على أساس لون الخلفية من أركان الصورة؛ بيشتغل أحسن مع خلفية ثابتة اللون، ومش بدقة فصل الشعر في البرامج المدفوعة.</p>
-<h2 style="margin-top:16px">🔊 تحويل النص إلى تعليق صوتي</h2>
+<h2 style="margin-top:16px">تحويل النص إلى تعليق صوتي</h2>
 <textarea id="ttsText" rows="2" placeholder="اكتب النص اللي عايز تسمعه بصوت عربي أو إنجليزي"></textarea>
 <div class="grid g2">
 <div><label class="f">النبرة</label><select id="ttsTone"><option value="1,1">تعليمي</option><option value="1.15,1.1">حماسي</option><option value="0.85,0.9">هادئ</option><option value="1,0.85">إخباري</option></select></div>
@@ -233,24 +284,24 @@ a{color:var(--neon)}
 <p class="small">التعليق الصوتي بيشتغل في المعاينة؛ المتصفحات لا تسمح بتسجيله داخل التصدير، فسجّله أو استورد ملف صوت لو عايزه في الفيديو النهائي.</p>
 </div>
 <div class="tabpage" id="tab-edu">
-<h2>✏ أدوات التوضيح والرسم المتحرك</h2>
+<h2>أدوات التوضيح والرسم المتحرك</h2>
 <div class="grid g3" id="annotBtns">
-<button class="btn" data-annot="arrow">➡ سهم نيون</button>
-<button class="btn" data-annot="circle">⭕ دائرة تركيز</button>
-<button class="btn" data-annot="highlight">🟨 تظليل أصفر</button>
-<button class="btn" data-annot="check">✅ علامة صح</button>
-<button class="btn" data-annot="cross">❌ علامة خطأ</button>
-<button class="btn" data-annot="alert">⚠ تنبيه هام</button>
+<button class="btn" data-annot="arrow">سهم نيون</button>
+<button class="btn" data-annot="circle">دائرة تركيز</button>
+<button class="btn" data-annot="highlight">تظليل أصفر</button>
+<button class="btn" data-annot="check">علامة صح</button>
+<button class="btn" data-annot="cross">علامة خطأ</button>
+<button class="btn" data-annot="alert">تنبيه هام</button>
 </div>
 <p class="small">كل أداة بتتضاف كطبقة متحركة نابضة عند المؤشر، وتقدر تحركها وتكبرها من تبويب الطبقات.</p>
-<h2 style="margin-top:14px">🔍 تكبير ذكي للشرح Auto Zoom &amp; Pan</h2>
+<h2 style="margin-top:14px">تكبير ذكي للشرح Auto Zoom &amp; Pan</h2>
 <div class="grid g3">
 <div><label class="f">مركز التكبير أفقي %</label><input type="range" id="zoomX" min="0" max="100" value="50"></div>
 <div><label class="f">مركز التكبير رأسي %</label><input type="range" id="zoomY" min="0" max="100" value="50"></div>
 <div><label class="f">قوة التكبير</label><input type="range" id="zoomScale" min="110" max="300" value="180"></div>
 </div>
 <button class="btn gold" id="zoomBtn" style="width:100%">تفعيل التكبير الذكي بإطار مضيء (5 ثوانٍ من المؤشر)</button>
-<h2 style="margin-top:14px">🖥 تقسيم الشاشة وصورة داخل صورة</h2>
+<h2 style="margin-top:14px">تقسيم الشاشة وصورة داخل صورة</h2>
 <div class="grid g4" id="layoutBtns">
 <button class="btn on" data-layout="full">شاشة كاملة</button>
 <button class="btn" data-layout="pip-circle">مدرس في دائرة</button>
@@ -258,7 +309,7 @@ a{color:var(--neon)}
 <button class="btn" data-layout="split">تقسيم نصفين</button>
 </div>
 <p class="small">في أوضاع الصورة داخل صورة، الخلفية بتكون آخر صورة/PDF مستوردة أو خلفية الاستوديو، والمدرس في الزاوية بإطار ذهبي مضيء.</p>
-<h2 style="margin-top:14px">🏷 بطاقات التعريف والعناوين Lower Thirds</h2>
+<h2 style="margin-top:14px">بطاقات التعريف والعناوين Lower Thirds</h2>
 <div class="grid g2">
 <div><label class="f">اسم المدرس</label><input type="text" id="ltName" placeholder="مستر محمد شعبان"></div>
 <div><label class="f">اسم الدرس / السؤال الحالي</label><input type="text" id="ltLesson" placeholder="الدرس الأول"></div>
@@ -270,7 +321,7 @@ a{color:var(--neon)}
 </div>
 </div>
 <div class="tabpage" id="tab-vfx">
-<h2>🟩 الكروما Chroma Key</h2>
+<h2>الكروما Chroma Key</h2>
 <div class="grid g2">
 <div><label class="f">لون الكروما</label><select id="chromaColor"><option value="green">أخضر</option><option value="blue">أزرق</option></select></div>
 <div><label class="f">الحساسية</label><input type="range" id="chromaTol" min="20" max="220" value="110"></div>
@@ -278,7 +329,7 @@ a{color:var(--neon)}
 <div><label class="f">إزالة انعكاس اللون Spill</label><input type="range" id="chromaSpill" min="0" max="100" value="60"></div>
 </div>
 <button class="btn gold" id="chromaBtn" style="width:100%;margin-top:8px">تفعيل الكروما</button>
-<h2 style="margin-top:14px">🎨 الألوان السينمائية Color Grading</h2>
+<h2 style="margin-top:14px">الألوان السينمائية Color Grading</h2>
 <div class="grid g3" id="lutBtns">
 <button class="btn" data-lut="none">بدون فلتر</button>
 <button class="btn" data-lut="cinema">سينمائي</button>
@@ -299,20 +350,20 @@ a{color:var(--neon)}
 <div><label class="f">أزرق HSL</label><input type="range" data-grade="b" min="50" max="160" value="100"></div>
 <div><label class="f">تدوير اللون Hue</label><input type="range" data-grade="hue" min="-180" max="180" value="0"></div>
 </div>
-<h2 style="margin-top:14px">🔀 الانتقالات Transitions</h2>
+<h2 style="margin-top:14px">الانتقالات Transitions</h2>
 <select id="transition"><option value="fade">تلاشي سلس Fade</option><option value="whip">زوم سريع Whip Zoom</option><option value="shake">اهتزاز سينمائي</option><option value="glitch">جليتش Glitch</option><option value="flip">قلب ثلاثي الأبعاد Flip</option><option value="spin">دوران Spin</option><option value="none">بدون انتقال</option></select>
 <label class="f">مدة الانتقال (ثوانٍ) عند بداية كل مقطع ونهايته</label>
 <input type="range" id="transDur" min="0.2" max="2" step="0.1" value="0.7">
 </div>
 <div class="tabpage" id="tab-audio">
-<h2>🎵 مكتبة المؤثرات والموسيقى</h2>
+<h2>مكتبة المؤثرات والموسيقى</h2>
 <div class="grid g3">
-<button class="btn" data-sfx="whoosh">💨 Whoosh انتقال</button>
-<button class="btn" data-sfx="pop">🫧 Pop نقرة</button>
-<button class="btn" data-sfx="ding">🔔 Ding تنبيه</button>
-<button class="btn" data-sfx="click">🖱 Click</button>
-<button class="btn" data-sfx="rise">📈 صعود حماسي</button>
-<button class="btn" id="musicGenBtn">🎹 موسيقى خلفية مولدة</button>
+<button class="btn" data-sfx="whoosh">Whoosh انتقال</button>
+<button class="btn" data-sfx="pop">Pop نقرة</button>
+<button class="btn" data-sfx="ding">Ding تنبيه</button>
+<button class="btn" data-sfx="click">Click</button>
+<button class="btn" data-sfx="rise">صعود حماسي</button>
+<button class="btn" id="musicGenBtn">موسيقى خلفية مولدة</button>
 </div>
 <p class="small">المؤثرات بتتضاف عند المؤشر في الخط الزمني وبتتسمع في المعاينة والتصدير. الموسيقى المولدة هادئة وبدون حقوق.</p>
 <div class="grid g2">
@@ -322,13 +373,13 @@ a{color:var(--neon)}
 <div><label class="f">وضوح الكلام Vocal Clarity</label><input type="range" id="eqTreble" min="-12" max="18" value="0"></div>
 </div>
 <div class="grid g2" style="margin-top:10px">
-<button class="btn" id="duckBtn">🔉 موازنة تلقائية Auto Ducking</button>
-<button class="btn" id="extractBtn">🎧 فصل الصوت وتنزيله WAV</button>
+<button class="btn" id="duckBtn">موازنة تلقائية Auto Ducking</button>
+<button class="btn" id="extractBtn">فصل الصوت وتنزيله WAV</button>
 </div>
 <p class="small">الموازنة التلقائية بتوطي الموسيقى لوحدها وقت الكلام وترفعها في السكوت.</p>
 </div>
 <div class="tabpage" id="tab-export">
-<h2>🚀 التصدير الفائق بدون علامة مائية</h2>
+<h2>التصدير الفائق بدون علامة مائية</h2>
 <div class="grid g3">
 <div><label class="f">الدقة</label><select id="expRes"><option value="720">720p HD</option><option value="1080" selected>1080p Full HD</option><option value="1440">2K</option><option value="2160">4K Ultra HD</option></select></div>
 <div><label class="f">معدل الإطارات</label><select id="expFps"><option>24</option><option selected>30</option><option>60</option></select></div>
@@ -339,15 +390,24 @@ a{color:var(--neon)}
 <progress id="expProg" value="0" max="100" style="display:none;margin-top:10px"></progress>
 <p class="small" id="expStatus"></p>
 <div class="row" id="expActions" style="display:none">
-<a class="btn neon" id="expDownload" download="montajly.mp4" style="text-align:center;text-decoration:none;line-height:2.4">⬇ تنزيل الفيديو</a>
-<button class="btn" id="expShare">📤 مشاركة فورية</button>
+<a class="btn neon" id="expDownload" download="montajly.mp4" style="text-align:center;text-decoration:none;line-height:2.4">تنزيل الفيديو</a>
+<button class="btn" id="expShare">مشاركة فورية</button>
 </div>
 </div>
 </section>
 </div>
-</div>
 <footer>منتِج لي Montajly — تطوير: <b>محمد شعبان محارب</b><br>كل شغلك بيتم على جهازك، مفيش ملفات بتترفع لأي خادم.</footer>
-</div>
+</main>
+<nav class="bottom-nav" id="bottomNav" aria-label="أدوات المونتاج">
+<button type="button" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>بداية</span></button>
+<button type="button" data-page="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8 20 19M8.5 16.2 20 5"/></svg><span>قص</span></button>
+<button type="button" data-page="layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M12 5v14"/><path d="M9 19h6"/></svg><span>نص</span></button>
+<button type="button" data-page="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h4M13 12h4M7 15.5h7"/></svg><span>كابشن</span></button>
+<button type="button" data-page="edu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9 12 4l9.5 5L12 14z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M21.5 9v5"/></svg><span>مدرسين</span></button>
+<button type="button" data-page="vfx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>مؤثرات</span></button>
+<button type="button" data-page="audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg><span>صوت</span></button>
+<button type="button" data-page="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8 12 3.5 16.5 8"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>تصدير</span></button>
+</nav>
 <div class="toast" id="toast"></div>
 <video id="mainVid" playsinline crossorigin="anonymous" style="display:none"></video>
 <audio id="musicEl" loop crossorigin="anonymous" style="display:none"></audio>
@@ -907,5 +967,40 @@ try{const saved=localStorage.getItem("montajly-autosave");
  if(saved){const st=JSON.parse(saved);if(st&&st.overlays&&st.overlays.length)
   $("impNote").textContent="فيه مشروع محفوظ تلقائيًا من آخر مرة. افتحه من المشاريع المحفوظة أو كمل مشروع جديد."}}catch(e){}
 </script>
+<script>
+/* ===== bottom-nav / drawer wiring (presentation only) ===== */
+(function(){
+  var pages=["home","edit","layers","ai","edu","vfx","audio","export"];
+  function showPage(name){
+    if(pages.indexOf(name)<0)name="home";
+    document.body.dataset.page=name;
+    document.querySelectorAll("#bottomNav button").forEach(function(b){
+      b.classList.toggle("on",b.dataset.page===name);
+      if(b.dataset.page===name)b.scrollIntoView({block:"nearest",inline:"center"});
+    });
+    if(name!=="home"){
+      document.querySelectorAll(".tabpage").forEach(function(p){
+        p.classList.toggle("on",p.id==="tab-"+name);
+      });
+    }
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  window.montajlyShowPage=showPage;
+  document.querySelectorAll("#bottomNav button").forEach(function(b){
+    b.addEventListener("click",function(){showPage(b.dataset.page)});
+  });
+  document.getElementById("topSaveBtn").addEventListener("click",function(){
+    document.getElementById("saveProj").click();
+  });
+  document.getElementById("topExportBtn").addEventListener("click",function(){showPage("export")});
+  /* after importing the main video, land in the editor like CapCut */
+  document.getElementById("impMain").addEventListener("change",function(){
+    setTimeout(function(){showPage("edit")},60);
+  });
+  showPage("home");
+})();
+</script>
+<style>input[type=file]{display:none}.pickfile{display:inline-block;background:linear-gradient(135deg,#d4af37,#b8860b);color:#111;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font-family:inherit}.pickname{margin-inline-start:10px;opacity:.85;font-size:.9em}</style>
+<script>document.querySelectorAll('input[type=file]').forEach(function(inp){var b=document.createElement('button');b.type='button';b.className='pickfile';b.textContent='اختر ملف';var n=document.createElement('span');n.className='pickname';n.textContent='لم يُختر ملف بعد';b.onclick=function(){inp.click()};inp.onchange=function(){n.textContent=inp.files.length?Array.from(inp.files).map(function(f){return f.name}).join('، '):'لم يُختر ملف بعد'};inp.parentNode.insertBefore(b,inp);inp.parentNode.insertBefore(n,inp.nextSibling);});</script>
 </body>
 </html>
